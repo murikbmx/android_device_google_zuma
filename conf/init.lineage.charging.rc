@@ -9,3 +9,20 @@ on property:vendor.all.modules.ready=1 && property:vendor.all.devices.ready=1
 # Input current limit in mA while charging slowly (Settings › Battery)
 on property:persist.sys.slow_charge_ma=*
     write /sys/devices/platform/google,charger/usb_5v_only_icl ${persist.sys.slow_charge_ma}
+    mkdir /mnt/vendor/persist/charging 0700 root root
+    write /mnt/vendor/persist/charging/slow_charge_ma ${persist.sys.slow_charge_ma}
+
+# Charging speed chosen in Settings (1 = slow), mirrored by LineageHealth
+on property:persist.sys.slow_charge=*
+    mkdir /mnt/vendor/persist/charging 0700 root root
+    write /mnt/vendor/persist/charging/slow_charge ${persist.sys.slow_charge}
+
+# Apply the saved choice before the framework does, in off-mode charging
+# too, where it never runs: as early as possible, ahead of the charger mode
+# actions that wait for all modules. The persist partition is mounted in
+# early-init, the charger driver loads from vendor_kernel_boot. The kernel
+# starts out 5V-only, fast charging renegotiates (PD hard reset) once set.
+on init
+    wait /sys/devices/platform/google,charger/usb_5v_only 5
+    copy /mnt/vendor/persist/charging/slow_charge_ma /sys/devices/platform/google,charger/usb_5v_only_icl
+    copy /mnt/vendor/persist/charging/slow_charge /sys/devices/platform/google,charger/usb_5v_only

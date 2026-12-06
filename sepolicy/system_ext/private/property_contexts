@@ -12,3 +12,5 @@ telephony.ril.silent_reset u:object_r:telephony_ril_prop:s0 exact bool
 
 # Slow charging input current (mA), applied by init.lineage.charging.rc
 persist.sys.slow_charge_ma u:object_r:slow_charge_prop:s0 exact int
+# Slow charging mode (1 = slow), mirrored by LineageHealth for init
+persist.sys.slow_charge u:object_r:slow_charge_prop:s0 exact int
