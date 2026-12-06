@@ -9,3 +9,6 @@ repair_mode.init_completed. u:object_r:repair_mode_init_prop:s0 prefix bool
 rilext. u:object_r:system_ril_ext_prop:s0
 telephony.TnNtn.image_switch u:object_r:telephony_modem_prop:s0 exact enum ntn tn
 telephony.ril.silent_reset u:object_r:telephony_ril_prop:s0 exact bool
+
+# Slow charging input current (mA), applied by init.lineage.charging.rc
+persist.sys.slow_charge_ma u:object_r:slow_charge_prop:s0 exact int

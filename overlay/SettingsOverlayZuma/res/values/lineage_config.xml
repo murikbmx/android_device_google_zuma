@@ -4,6 +4,9 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
+    <!-- Show the slow charging input current choice (google_charger usb_5v_only_icl) -->
+    <bool name="config_show_slow_charging_current">true</bool>
+
     <!-- Show battery cycle count -->
     <bool name="config_show_battery_cycle_count">true</bool>
 

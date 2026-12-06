@@ -17,4 +17,7 @@
 
     <!-- Whether the device supports wireless charging or not -->
     <bool name="config_deviceSupportsWirelessCharging">true</bool>
+
+    <!-- Charge slowly (5V only) by default: FastChargeMode.NONE -->
+    <integer name="config_fastChargeDefaultMode">1</integer>
 </resources>

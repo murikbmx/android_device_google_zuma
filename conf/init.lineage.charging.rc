@@ -1,7 +1,11 @@
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 
-# Charging speed (vendor.lineage.health IFastCharge): 1 = 5V only, 2A, no PPS
+# Charging speed (vendor.lineage.health IFastCharge): 1 = 5V only, no PPS
 on property:vendor.all.modules.ready=1 && property:vendor.all.devices.ready=1
     chown system system /sys/devices/platform/google,charger/usb_5v_only
     chmod 0660 /sys/devices/platform/google,charger/usb_5v_only
+
+# Input current limit in mA while charging slowly (Settings › Battery)
+on property:persist.sys.slow_charge_ma=*
+    write /sys/devices/platform/google,charger/usb_5v_only_icl ${persist.sys.slow_charge_ma}
