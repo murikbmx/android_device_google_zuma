@@ -100,6 +100,10 @@ PRODUCT_PACKAGES += android.hardware.contexthub-service.generic
 PRODUCT_COPY_FILES += \
 	frameworks/native/data/etc/android.hardware.context_hub.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.context_hub.xml
 
+# Quick Tap (double tap on the back, Columbus CHRE nanoapp)
+PRODUCT_PACKAGES += \
+	ColumbusService
+
 # Userdata Checkpointing OTA GC
 PRODUCT_PACKAGES += \
 	checkpoint_gc
