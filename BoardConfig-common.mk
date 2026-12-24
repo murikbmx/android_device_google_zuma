@@ -43,8 +43,18 @@ BOARD_KERNEL_CMDLINE += \
     rodata=on \
     kasan=off \
     at24.write_timeout=100 \
-    log_buf_len=1024K \
-    android_arch_task_struct_size=512
+    log_buf_len=1024K
+
+ifeq ($(TARGET_LINUX_KERNEL_VERSION),6.18)
+BOARD_KERNEL_CMDLINE += android_arch_task_struct_size=784
+# The 6.18 kernel only loads signed modules, stripping drops the signature.
+BOARD_DO_NOT_STRIP_RECOVERY_MODULES := true
+BOARD_DO_NOT_STRIP_VENDOR_MODULES := true
+BOARD_DO_NOT_STRIP_VENDOR_RAMDISK_MODULES := true
+BOARD_DO_NOT_STRIP_VENDOR_KERNEL_RAMDISK_MODULES := true
+else
+BOARD_KERNEL_CMDLINE += android_arch_task_struct_size=512
+endif
 
 TARGET_NO_BOOTLOADER := true
 BOARD_PREBUILT_BOOTIMAGE := $(wildcard $(TARGET_KERNEL_DIR)/boot.img)
