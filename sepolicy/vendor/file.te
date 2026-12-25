@@ -54,6 +54,7 @@ type vendor_bts_debugfs, debugfs_type, fs_type;
 type vendor_charger_debugfs, debugfs_type, fs_type;
 type vendor_cma_debugfs, debugfs_type, fs_type;
 type vendor_dmabuf_debugfs, debugfs_type, fs_type;
+type vendor_dmabuf_fs, fs_type;
 type vendor_dri_debugfs, debugfs_type, fs_type;
 type vendor_dumpsys, file_type, vendor_file_type;
 type vendor_edgetpu_debugfs, debugfs_type, fs_type;
